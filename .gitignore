@@ -1,0 +1,3 @@
+distilbert-base-uncased-finetuned-sst2/
+.env
+__pycache__/

@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: k6-load-test
+  namespace: rnap
+spec:
+  template:
+    spec:
+      containers:
+        - name: k6
+          image: grafana/k6:0.52.0
+          args:
+            - run
+            - --summary-trend-stats=min,avg,med,max,p(90),p(95),p(99),p(99.99)
+            - /scripts/simulate.js
+          env:
+            - name: NAMESPACE
+              value: rnap
+          volumeMounts:
+            - name: k6-scripts
+              mountPath: /scripts
+      restartPolicy: Never
+      volumes:
+        - name: k6-scripts
+          configMap:
+            name: k6-simulate
+  backoffLimit: 0

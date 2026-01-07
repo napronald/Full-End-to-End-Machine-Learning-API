@@ -1,0 +1,18 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: rnap
+resources:
+  - ../../base
+  - namespace.yaml
+  - hpa-project.yaml
+  - virtual-service.yaml
+  - telemetry.yaml
+  - mesh-telemetry.yaml
+  - k6-configmap.yaml
+  - k6-job.yaml
+  
+images:
+  - name: project
+    newName: MYAWSACCOUNTID.dkr.ecr.us-east-2.amazonaws.com/rnap/project
+    newTag: demo-prod-amd64
